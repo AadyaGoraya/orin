@@ -1,9 +1,11 @@
-# Orin — Chrome Focus & Workspace Assistant
+# Orin — Chrome Focus Extension (MV3) & Interactive Web Sandbox
 
 Text Orin a task. It organizes your Chrome workspace into amber tab groups, blocks distractions with Manifest V3 `declarativeNetRequest`, and tracks your focus.
 
 **Live demo:** https://orin-jade.vercel.app/  
 **Source:** https://github.com/AadyaGoraya/orin
+
+![Orin Chrome Extension creating an amber tab group and redirecting blocked sites to the Focus Shield](./public/assets/orin-extension-demo.gif)
 
 ## What's Inside
 - **Interactive 12-chapter showcase** (`← / →` keyboard navigation + interactive `Play story` modal + talking SVG mascot with Web Speech / Web Audio voice styles)
@@ -34,7 +36,5 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm test`, `npm run 
 1. Open `chrome://extensions`
 2. Enable **Developer mode**
 3. Click **Load unpacked** → select `extension/` (or unzip `public/orin-extension.zip`)
-
-> **Tip:** Add a short screen recording GIF of the extension grouping tabs and blocking a site in Chrome here so visitors can preview it without installing.
 
 

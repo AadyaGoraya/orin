@@ -325,6 +325,26 @@ export default function App() {
               </div>
             </div>
           </div>
+
+          <div className="ext-preview-panel">
+            <div className="ext-preview-head">
+              <span className="ext-preview-label">
+                <span className="pulse-dot" /> Real Chrome MV3 extension in action
+              </span>
+              <span className="ext-preview-meta">Tab group + Focus Shield redirect</span>
+            </div>
+            <video
+              className="ext-preview-video"
+              src="/assets/orin-extension-demo.mp4"
+              poster="/assets/orin-extension-poster.jpg"
+              controls
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-label="Screen recording of the Orin Chrome extension creating an orange React tab group and redirecting a blocked site to the Sail back in Focus Shield"
+            />
+          </div>
         </section>
       </main>
 

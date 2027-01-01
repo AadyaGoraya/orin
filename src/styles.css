@@ -531,6 +531,25 @@ button { cursor: pointer; }
 .arch-pill code { width: fit-content; font-size: 0.72rem; padding: 1px 6px; }
 .arch-pill span { font-size: 0.75rem; color: var(--muted); line-height: 1.35; }
 
+.ext-preview-panel {
+  max-width: 1180px; margin: 16px auto 0; padding: 18px; border-radius: 24px;
+  background: var(--card); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.ext-preview-head {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.ext-preview-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; font-weight: 600; color: var(--text);
+}
+.ext-preview-meta { font-size: 0.76rem; color: var(--muted); }
+.ext-preview-video {
+  width: 100%; height: auto; border-radius: 14px; display: block;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #070a14;
+}
+
 /* Modals */
 .modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(4, 6, 15, 0.8); backdrop-filter: blur(12px); display: grid; place-items: center; padding: 20px; }
 .film-panel {
