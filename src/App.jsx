@@ -59,7 +59,7 @@ export default function App() {
 
   if (isNotFound) {
     return (
-      <div className="orin-app not-found-page">
+      <main className="orin-app not-found-page">
         <div className="not-found-card">
           <div className="shield-orin-wrap">
             <OrinMascot compact decorative pointer={{ x: 0, y: 0 }} />
@@ -77,7 +77,7 @@ export default function App() {
             </a>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -239,92 +239,94 @@ export default function App() {
         </div>
       </header>
 
-      {/* =========================================
-          FULL INTERACTIVE DEMO
-          ========================================= */}
-      <DemoConsole />
+      <main id="main-content">
+        {/* =========================================
+            FULL INTERACTIVE DEMO
+            ========================================= */}
+        <DemoConsole />
 
-      {/* =========================================
-          SETUP & ARCHITECTURE (Chrome MV3 Extension)
-          ========================================= */}
-      <section id="setup" className="setup-section">
-        <div className="setup-card">
-          <div className="setup-intro">
-            <span className="eyebrow-violet">
-              <Chrome size={13} /> Real Chrome Extension · Manifest V3
-            </span>
-            <h2>Install Orin in 30 seconds.</h2>
-            <p>
-              Download the packaged MV3 extension below or inspect the source in{' '}
-              <code>extension/</code> — built with zero external runtime dependencies.
-            </p>
-            <div className="setup-actions">
-              <a href="/orin-extension.zip" download="orin-extension.zip" className="btn-cream-sm-link">
-                <Download size={14} /> Download .zip
-              </a>
-              <a href={EXT_TREE_URL} target="_blank" rel="noreferrer" className="btn-glass-link">
-                <Github size={14} /> View extension source <ExternalLink size={12} />
-              </a>
-              <button type="button" className="path-copy-btn" onClick={copyExtPath}>
-                <code>extension/</code>
-                {copiedPath ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copiedPath ? 'Copied!' : 'Copy path'}</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="setup-right-col">
-            <div className="setup-grid">
-              <div className="setup-step">
-                <span className="step-idx">01</span>
-                <strong>Open Extensions</strong>
-                <p>
-                  Visit <code>chrome://extensions</code> and enable{' '}
-                  <strong className="nowrap-inline">Developer mode</strong>.
-                </p>
-              </div>
-              <div className="setup-step">
-                <span className="step-idx">02</span>
-                <strong>Load Unpacked</strong>
-                <p>
-                  Unzip the download, click <strong>Load unpacked</strong>, and select{' '}
-                  <span className="nowrap-inline"><code>extension/</code>.</span>
-                </p>
-              </div>
-              <div className="setup-step">
-                <span className="step-idx">03</span>
-                <strong>Start a Sprint</strong>
-                <p>
-                  Open Orin in Chrome, type a task, and click{' '}
-                  <strong className="nowrap-inline">Start Focus.</strong>
-                </p>
+        {/* =========================================
+            SETUP & ARCHITECTURE (Chrome MV3 Extension)
+            ========================================= */}
+        <section id="setup" className="setup-section">
+          <div className="setup-card">
+            <div className="setup-intro">
+              <span className="eyebrow-violet">
+                <Chrome size={13} /> Real Chrome Extension · Manifest V3
+              </span>
+              <h2>Install Orin in 30 seconds.</h2>
+              <p>
+                Download the packaged MV3 extension below or inspect the source in{' '}
+                <code>extension/</code> — built with zero external runtime dependencies.
+              </p>
+              <div className="setup-actions">
+                <a href="/orin-extension.zip" download="orin-extension.zip" className="btn-cream-sm-link">
+                  <Download size={14} /> Download .zip
+                </a>
+                <a href={EXT_TREE_URL} target="_blank" rel="noreferrer" className="btn-glass-link">
+                  <Github size={14} /> View extension source <ExternalLink size={12} />
+                </a>
+                <button type="button" className="path-copy-btn" onClick={copyExtPath}>
+                  <code>extension/</code>
+                  {copiedPath ? <Check size={13} /> : <Copy size={13} />}
+                  <span>{copiedPath ? 'Copied!' : 'Copy path'}</span>
+                </button>
               </div>
             </div>
 
-            <div className="arch-strip">
-              <div className="arch-head">
-                <span className="arch-label">Under the hood · MV3 APIs</span>
-                <div className="arch-links">
-                  <a href={BG_WORKER_URL} target="_blank" rel="noreferrer">
-                    background.js <ExternalLink size={11} />
-                  </a>
-                  <a href={MANIFEST_URL} target="_blank" rel="noreferrer">
-                    manifest.json <ExternalLink size={11} />
-                  </a>
+            <div className="setup-right-col">
+              <div className="setup-grid">
+                <div className="setup-step">
+                  <span className="step-idx">01</span>
+                  <strong>Open Extensions</strong>
+                  <p>
+                    Visit <code>chrome://extensions</code> and enable{' '}
+                    <strong className="nowrap-inline">Developer mode</strong>.
+                  </p>
+                </div>
+                <div className="setup-step">
+                  <span className="step-idx">02</span>
+                  <strong>Load Unpacked</strong>
+                  <p>
+                    Unzip the download, click <strong>Load unpacked</strong>, and select the{' '}
+                    <code>extension/</code> folder.
+                  </p>
+                </div>
+                <div className="setup-step">
+                  <span className="step-idx">03</span>
+                  <strong>Start a Sprint</strong>
+                  <p>
+                    Open Orin in Chrome, type a task, and click{' '}
+                    <strong className="nowrap-inline">Start Focus.</strong>
+                  </p>
                 </div>
               </div>
-              <div className="arch-grid">
-                {MV3_APIS.map((api) => (
-                  <div key={api.name} className="arch-pill">
-                    <code>{api.name}</code>
-                    <span>{api.desc}</span>
+
+              <div className="arch-strip">
+                <div className="arch-head">
+                  <span className="arch-label">Under the hood · MV3 APIs</span>
+                  <div className="arch-links">
+                    <a href={BG_WORKER_URL} target="_blank" rel="noreferrer">
+                      background.js <ExternalLink size={11} />
+                    </a>
+                    <a href={MANIFEST_URL} target="_blank" rel="noreferrer">
+                      manifest.json <ExternalLink size={11} />
+                    </a>
                   </div>
-                ))}
+                </div>
+                <div className="arch-grid">
+                  {MV3_APIS.map((api) => (
+                    <div key={api.name} className="arch-pill">
+                      <code>{api.name}</code>
+                      <span>{api.desc}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <footer className="footer">
         <span className="footer-brand">

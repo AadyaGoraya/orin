@@ -65,7 +65,7 @@ export default function FilmModal({ open, onClose, onTryDemo }) {
   return (
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="Orin story preview">
       <div className="film-panel" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="modal-close" onClick={onClose} aria-label="Close film">
+        <button type="button" className="modal-close" onClick={onClose} aria-label="Close story preview">
           <X size={17} />
         </button>
 
