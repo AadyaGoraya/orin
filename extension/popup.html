@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Orin</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <div class="brand">
+      <img src="orin-icon.png" alt="Orin" class="ico" />
+      <span>orin</span>
+    </div>
+    <span id="pill" class="badge">Idle</span>
+  </header>
+
+  <label class="label" for="task">What are you working on?</label>
+  <input id="task" type="text" placeholder="Study React hooks for 45m" />
+
+  <div class="row">
+    <select id="mins">
+      <option value="25">25 min</option>
+      <option value="45" selected>45 min</option>
+      <option value="60">60 min</option>
+    </select>
+    <button id="toggleBtn" class="btn primary">Start Focus</button>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <section class="card">
+    <div class="label">Blocked during focus</div>
+    <ul id="blockList" class="tags"></ul>
+  </section>
+
+  <div class="foot">
+    <span><strong id="statMins">0</strong> min today</span>
+    <span><strong id="statSessions">0</strong> sessions</span>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

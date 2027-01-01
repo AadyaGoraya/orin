@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Orin — Focus & Workspace Assistant",
+  "version": "1.0.0",
+  "description": "Text Orin a task. It gets your workspace ready in Chrome, blocks distractions and tracks your focus.",
+  "icons": {
+    "128": "orin-icon.png"
+  },
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "alarms",
+    "notifications",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Orin Focus Assistant",
+    "default_icon": "orin-icon.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "orin-icon.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
