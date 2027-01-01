@@ -119,6 +119,7 @@ export const TASK_PRESETS = [
 export const DEFAULT_BLOCKLIST = [
   { domain: 'youtube.com', label: 'YouTube', enabled: true },
   { domain: 'instagram.com', label: 'Instagram', enabled: true },
+  { domain: 'pinterest.com', label: 'Pinterest', enabled: true },
   { domain: 'x.com', label: 'X / Twitter', enabled: true },
   { domain: 'reddit.com', label: 'Reddit', enabled: true },
   { domain: 'netflix.com', label: 'Netflix', enabled: true },

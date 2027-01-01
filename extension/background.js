@@ -2,6 +2,7 @@
 const DEFAULT_BLOCKLIST = [
   'youtube.com',
   'instagram.com',
+  'pinterest.com',
   'x.com',
   'twitter.com',
   'reddit.com',

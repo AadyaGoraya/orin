@@ -84,9 +84,14 @@ export default function DemoConsole() {
     }
     return planWorkspaceFromTask(TASK_PRESETS[0]);
   });
-  const [blocklist, setBlocklist] = useState(() =>
-    Array.isArray(initial?.blocklist) ? initial.blocklist : DEFAULT_BLOCKLIST
-  );
+  const [blocklist, setBlocklist] = useState(() => {
+    if (!Array.isArray(initial?.blocklist)) return DEFAULT_BLOCKLIST;
+    if (initial.blocklist.some((d) => d.domain === 'pinterest.com')) return initial.blocklist;
+    return [
+      ...initial.blocklist,
+      { domain: 'pinterest.com', label: 'Pinterest', enabled: true },
+    ];
+  });
   const [newDomain, setNewDomain] = useState('');
   const [blockError, setBlockError] = useState('');
   const [customUrl, setCustomUrl] = useState('');
