@@ -1,5 +1,8 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/((?!assets/|robots\\.txt$|orin-extension\\.zip$|favicon\\.png$).*)",
+      "destination": "/index.html"
+    }
   ]
 }

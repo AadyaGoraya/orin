@@ -5,6 +5,9 @@ import {
   Check,
   Chrome,
   Copy,
+  Download,
+  ExternalLink,
+  Github,
   Play,
   Sparkles,
 } from 'lucide-react';
@@ -14,6 +17,18 @@ import DemoConsole from './components/DemoConsole';
 import FilmModal from './components/FilmModal';
 import OrinMascot from './components/OrinMascot';
 
+const REPO_URL = 'https://github.com/AadyaGoraya/orin';
+const EXT_TREE_URL = `${REPO_URL}/tree/main/extension`;
+const BG_WORKER_URL = `${REPO_URL}/blob/main/extension/background.js`;
+const MANIFEST_URL = `${REPO_URL}/blob/main/extension/manifest.json`;
+
+const MV3_APIS = [
+  { name: 'declarativeNetRequest', desc: 'Redirects blocked sites to blocked.html' },
+  { name: 'chrome.tabGroups', desc: 'Groups task tabs into an amber Orin group' },
+  { name: 'chrome.alarms', desc: 'Runs sprint end timers in the service worker' },
+  { name: 'chrome.storage.local', desc: 'Local-first stats & custom blocklist' },
+];
+
 export default function App() {
   const [chapterIdx, setChapterIdx] = useState(0);
   const [filmOpen, setFilmOpen] = useState(false);
@@ -21,11 +36,17 @@ export default function App() {
   const [copiedPath, setCopiedPath] = useState(false);
   const heroRef = useRef(null);
 
+  const isNotFound =
+    typeof window !== 'undefined' &&
+    window.location.pathname !== '/' &&
+    window.location.pathname !== '/index.html';
+
   const active = CHAPTERS[chapterIdx];
   const prev = () => setChapterIdx((i) => (i - 1 + CHAPTERS.length) % CHAPTERS.length);
   const next = () => setChapterIdx((i) => (i + 1) % CHAPTERS.length);
 
   useEffect(() => {
+    if (isNotFound) return;
     const onKey = (e) => {
       const tag = (e.target?.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || filmOpen) return;
@@ -34,7 +55,31 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [filmOpen]);
+  }, [filmOpen, isNotFound]);
+
+  if (isNotFound) {
+    return (
+      <div className="orin-app not-found-page">
+        <div className="not-found-card">
+          <div className="shield-orin-wrap">
+            <OrinMascot compact decorative pointer={{ x: 0, y: 0 }} />
+          </div>
+          <span className="eyebrow-violet">404 · Off the chart</span>
+          <h1>Drifted past the map.</h1>
+          <p>
+            We couldn’t find <code>{window.location.pathname}</code>. Let Orin guide you back to
+            the main harbor.
+          </p>
+          <div className="not-found-actions">
+            <a href="/" className="btn-cream">Back to Orin</a>
+            <a href={REPO_URL} target="_blank" rel="noreferrer" className="btn-glass-link">
+              <Github size={14} /> View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const handleHeroMove = (e) => {
     const el = heroRef.current;
@@ -53,7 +98,18 @@ export default function App() {
       setCopiedPath(true);
       setTimeout(() => setCopiedPath(false), 1800);
     } catch {
-      // ignore
+      // Fallback for non-secure or restricted clipboard contexts
+      const el = document.createElement('textarea');
+      el.value = 'extension/';
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      setCopiedPath(true);
+      setTimeout(() => setCopiedPath(false), 1800);
     }
   };
 
@@ -66,7 +122,7 @@ export default function App() {
   const accentWord = titleParts[titleParts.length - 1];
 
   return (
-    <div className="bodi-app">
+    <div className="orin-app">
       {/* Frosted floating top navbar */}
       <nav className="top-nav" aria-label="Primary">
         <a href="#top" className="brand">
@@ -79,14 +135,17 @@ export default function App() {
         <div className="nav-center">
           <a href="#top" onClick={() => setChapterIdx(0)}>Overview</a>
           <a href="#top" onClick={() => setChapterIdx(1)}>How it works</a>
-          <a href="#setup">Setup</a>
+          <a href="#setup">Extension</a>
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="nav-ext-link">
+            <Github size={14} /> GitHub
+          </a>
         </div>
 
-        <a href="#demo" className="nav-pill">Watch the demo</a>
+        <a href="#demo" className="nav-pill">Try live demo</a>
       </nav>
 
       {/* =========================================
-          CINEMATIC HERO (3D Mascot + Parallax + Stardust)
+          CINEMATIC HERO (Mascot + Parallax + Stardust)
           ========================================= */}
       <header
         id="top"
@@ -125,11 +184,11 @@ export default function App() {
 
             <div className="hero-actions">
               <button type="button" className="btn-cream" onClick={() => setFilmOpen(true)}>
-                <Play size={13} fill="currentColor" /> Play film
+                <Play size={13} fill="currentColor" /> Play story
               </button>
               <a href="#demo" className="btn-dark-pill">
-                <span>Watch the full demo</span>
-                <small>Every feature · No download needed</small>
+                <span>Try the live demo</span>
+                <small>Client-side sandbox · No download</small>
               </a>
             </div>
           </div>
@@ -145,7 +204,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* Exact Bodi bottom 12-chapter scrubber */}
+        {/* Bottom 12-chapter scrubber */}
         <div className="chapter-bar">
           <div className="chapter-left">
             <button type="button" onClick={prev} aria-label="Previous slide">
@@ -159,6 +218,7 @@ export default function App() {
 
           <div className="chapter-dots" role="tablist" aria-label="Story chapters">
             <span className="chap-num">{active.index}</span>
+            <span className="chap-sep" aria-hidden="true">/</span>
             {CHAPTERS.map((ch, idx) => (
               <button
                 key={ch.id}
@@ -168,7 +228,9 @@ export default function App() {
                 aria-label={`${ch.index}: ${ch.title}`}
                 className={idx === chapterIdx ? 'is-active' : ''}
                 onClick={() => setChapterIdx(idx)}
-              />
+              >
+                <span className="dot-visual" aria-hidden="true" />
+              </button>
             ))}
             <span className="chap-num">{CHAPTERS.length}</span>
           </div>
@@ -183,42 +245,82 @@ export default function App() {
       <DemoConsole />
 
       {/* =========================================
-          SETUP (Chrome MV3 Extension)
+          SETUP & ARCHITECTURE (Chrome MV3 Extension)
           ========================================= */}
       <section id="setup" className="setup-section">
         <div className="setup-card">
           <div className="setup-intro">
             <span className="eyebrow-violet">
-              <Chrome size={13} /> Setup · Chrome Extension (MV3)
+              <Chrome size={13} /> Real Chrome Extension · Manifest V3
             </span>
             <h2>Install Orin in 30 seconds.</h2>
             <p>
-              The real Manifest V3 companion lives in <code>extension/</code> — creates amber
-              Chrome tab groups, blocks distracting sites via <code>declarativeNetRequest</code>,
-              and notifies you when your sprint ends.
+              Download the packaged MV3 extension below or inspect the source in{' '}
+              <code>extension/</code> — built with zero external runtime dependencies.
             </p>
-            <button type="button" className="path-copy-btn" onClick={copyExtPath}>
-              <code>extension/</code>
-              {copiedPath ? <Check size={13} /> : <Copy size={13} />}
-              <span>{copiedPath ? 'Copied' : 'Copy path'}</span>
-            </button>
+            <div className="setup-actions">
+              <a href="/orin-extension.zip" download="orin-extension.zip" className="btn-cream-sm-link">
+                <Download size={14} /> Download .zip
+              </a>
+              <a href={EXT_TREE_URL} target="_blank" rel="noreferrer" className="btn-glass-link">
+                <Github size={14} /> View extension source <ExternalLink size={12} />
+              </a>
+              <button type="button" className="path-copy-btn" onClick={copyExtPath}>
+                <code>extension/</code>
+                {copiedPath ? <Check size={13} /> : <Copy size={13} />}
+                <span>{copiedPath ? 'Copied!' : 'Copy path'}</span>
+              </button>
+            </div>
           </div>
 
-          <div className="setup-grid">
-            <div className="setup-step">
-              <span className="step-idx">01</span>
-              <strong>Open Extensions</strong>
-              <p>Visit <code>chrome://extensions</code> and toggle <strong>Developer mode</strong> on.</p>
+          <div className="setup-right-col">
+            <div className="setup-grid">
+              <div className="setup-step">
+                <span className="step-idx">01</span>
+                <strong>Open Extensions</strong>
+                <p>
+                  Visit <code>chrome://extensions</code> and enable{' '}
+                  <strong className="nowrap-inline">Developer mode</strong>.
+                </p>
+              </div>
+              <div className="setup-step">
+                <span className="step-idx">02</span>
+                <strong>Load Unpacked</strong>
+                <p>
+                  Unzip the download, click <strong>Load unpacked</strong>, and select{' '}
+                  <span className="nowrap-inline"><code>extension/</code>.</span>
+                </p>
+              </div>
+              <div className="setup-step">
+                <span className="step-idx">03</span>
+                <strong>Start a Sprint</strong>
+                <p>
+                  Open Orin in Chrome, type a task, and click{' '}
+                  <strong className="nowrap-inline">Start Focus.</strong>
+                </p>
+              </div>
             </div>
-            <div className="setup-step">
-              <span className="step-idx">02</span>
-              <strong>Load Unpacked</strong>
-              <p>Click <strong>Load unpacked</strong> and select the <code>extension/</code> folder.</p>
-            </div>
-            <div className="setup-step">
-              <span className="step-idx">03</span>
-              <strong>Start a Sprint</strong>
-              <p>Click Orin in Chrome, text a task, and hit <strong>Start Focus</strong>.</p>
+
+            <div className="arch-strip">
+              <div className="arch-head">
+                <span className="arch-label">Under the hood · MV3 APIs</span>
+                <div className="arch-links">
+                  <a href={BG_WORKER_URL} target="_blank" rel="noreferrer">
+                    background.js <ExternalLink size={11} />
+                  </a>
+                  <a href={MANIFEST_URL} target="_blank" rel="noreferrer">
+                    manifest.json <ExternalLink size={11} />
+                  </a>
+                </div>
+              </div>
+              <div className="arch-grid">
+                {MV3_APIS.map((api) => (
+                  <div key={api.name} className="arch-pill">
+                    <code>{api.name}</code>
+                    <span>{api.desc}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -226,9 +328,15 @@ export default function App() {
 
       <footer className="footer">
         <span className="footer-brand">
-          <Sparkles size={13} /> orin · AI productivity assistant
+          <Sparkles size={13} /> orin · Chrome focus &amp; workspace assistant
         </span>
-        <span>Built by Aadya Singh</span>
+        <div className="footer-links">
+          <a href={REPO_URL} target="_blank" rel="noreferrer">
+            <Github size={13} /> Source on GitHub
+          </a>
+          <span aria-hidden="true">·</span>
+          <span>Built by Aadya Singh</span>
+        </div>
       </footer>
 
       <FilmModal open={filmOpen} onClose={() => setFilmOpen(false)} onTryDemo={jumpToDemo} />

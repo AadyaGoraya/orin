@@ -3,10 +3,10 @@ export const CHAPTERS = [
     id: 'overview',
     section: 'Overview',
     index: '01',
-    badge: 'Student Project · Chrome Extension',
+    badge: 'Open-Source · Chrome Extension (MV3)',
     title: 'Meet Orin.',
     subtitle:
-      'Text Orin a task. It gets your workspace ready, blocks distractions and tracks your focus.',
+      'Text Orin a task. It organizes your workspace tabs in Chrome, blocks distractions and tracks your focus.',
   },
   {
     id: 'text-task',

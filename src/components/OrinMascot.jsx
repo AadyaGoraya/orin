@@ -138,8 +138,23 @@ export default function OrinMascot({
   const [bounce, setBounce] = useState(false);
   const [quipIdx, setQuipIdx] = useState(-1);
   const [bubbleText, setBubbleText] = useState(CHAPTER_LINES[0]);
-  const [voiceMode, setVoiceMode] = useState('kid');
+  const [voiceMode, setVoiceMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem('orin_voice_mode');
+      return VOICE_MODES.some((m) => m.id === saved) ? saved : 'kid';
+    } catch {
+      return 'kid';
+    }
+  });
   const [voices, setVoices] = useState([]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('orin_voice_mode', voiceMode);
+    } catch {
+      // ignore
+    }
+  }, [voiceMode]);
 
   useEffect(() => {
     if (!('speechSynthesis' in window)) return;
